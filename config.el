@@ -79,3 +79,44 @@
 (use-package! which-key :ensure t :config (setq which-key-use-C-h-commands t) ) ;; this will unbind the C-h in evil window mode (map! :leader (:prefix ("w") :desc "" "C-h" #'nil) )
 (setq lsp-signature-render-documentation nil)
 (add-to-list 'auto-mode-alist '("\\.json5\\'" . js-json-mode))
+(use-package! gptel
+  :config
+  (setq! gptel-backend (gptel-make-gh-copilot "Copilot")))
+
+;; Use sql-formatter for SQL files
+(set-formatter! 'sql-formatter
+  '("sql-formatter")
+  :modes '(sql-mode))
+
+;; Disable LSP formatting for SQL
+(add-hook 'sql-mode-hook (lambda () (setq +format-with-lsp nil)))
+
+;; Enable format-on-save for SQL
+;; (add-to-list '+format-on-save-enabled-modes 'sql-mode)
+
+(shell-command "eval $(opam env)")
+
+(require 'shell-here)
+(map! "C-c C-!" #'shell-here)
+
+
+(after! org
+  (setq org-todo-keywords '((sequence "TODO(t)" "INPROGRESS(i)" "WAITING(w)" "|" "DONE(d)" "CANCELLED(c)"))
+        org-todo-keyword-faces '(
+                                 ("TODO" :foreground "7c7c75" :weight normal :underline t)
+                                 ("WAITING" :foreground "9f7efe" :weight normal :underline t)
+                                 ("INPROGRESS" :foreground "0098dd" :weight normal :underline t)
+                                 ("DONE" :foreground "50a14f" :weight normal :underline t)
+                                 ("CANCELLED" :foreground "ff6480" :weight normal :underline t))))
+
+(after! org
+  (setq org-priority-highest 1
+        org-priority-lowest 5
+        org-priority-default 3))
+
+(after! lsp-clangd
+  (setq lsp-clients-clangd-args
+        '("--background-index"
+          "--clang-tidy"
+          "--completion-style=detailed"
+          "--header-insertion=never")))

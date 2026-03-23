@@ -50,3 +50,7 @@
 
 (package! org-super-agenda)
 (package! csv-mode)
+(package! gptel :recipe (:nonrecursive t))
+
+(require 'shell-here)
+(define-key (current-global-map) "\C-c!" 'shell-here)
